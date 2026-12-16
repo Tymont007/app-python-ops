@@ -7,6 +7,9 @@ def runCommand(String command, boolean returnStatus = false) {
 
 pipeline {
     agent any
+    parameters {
+    choice(name: 'APP_MESSAGE', choices: ['Grupa-A', 'Grupa-B'], description: 'Komunikat aplikacji')
+    }
     options {
         skipDefaultCheckout(true)
         disableConcurrentBuilds()
