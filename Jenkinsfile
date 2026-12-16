@@ -64,6 +64,14 @@ pipeline {
                     }
                 }
             }
+                stage('Zasoby kontenera') {
+            steps {
+                script {
+                    runCommand('docker inspect --format="{spc{.HostConfig.Memory}} {spc{.HostConfig.NanoCpus}}" dim-python-demo')
+                    runCommand('docker stats --no-stream dim-python-demo')
+                }
+            }
+        }
     }
     post {
     always {
