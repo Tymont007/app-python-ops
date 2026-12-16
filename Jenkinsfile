@@ -26,8 +26,9 @@ pipeline {
         stage('Budowanie obrazu') {
             steps {
                 script {
-                    runCommand("docker run --rm ${env.DOCKER_IMAGE} ls -a /app")
+                    docker.build(env.DOCKER_IMAGE)
                     echo "Zbudowany obraz: ${env.DOCKER_IMAGE}"
+                    runCommand("docker run --rm ${env.DOCKER_IMAGE} ls -a /app")
                 }
             }
         }
